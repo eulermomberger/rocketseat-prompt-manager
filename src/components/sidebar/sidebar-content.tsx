@@ -19,7 +19,7 @@ import { searchPromptAction } from '@/app/actions/prompt.actions';
 import { PromptSummary } from '@/core/domain/prompts/prompt.entity';
 
 import { Logo } from '../logo';
-import { PromptList } from '../promps';
+import { PromptList } from '../prompts';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Spinner } from '../ui/spinner';
