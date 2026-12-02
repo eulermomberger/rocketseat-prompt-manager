@@ -6,8 +6,14 @@ import { PrismaClient } from '@/generated/prisma/client';
 export class PrismaPromptRepository implements PromptRepository {
   constructor(private prisma: PrismaClient) {}
 
-  // TODO
-  async create(data: CreatePromptDTO): Promise<void> {}
+  async create(data: CreatePromptDTO): Promise<void> {
+    await this.prisma.prompt.create({
+      data: {
+        title: data.title,
+        content: data.content,
+      },
+    });
+  }
 
   async findMany(): Promise<Prompt[]> {
     const prompts = await this.prisma.prompt.findMany({
@@ -17,9 +23,12 @@ export class PrismaPromptRepository implements PromptRepository {
     return prompts;
   }
 
-  // TODO
   async findByTitle(title: string): Promise<Prompt | null> {
-    return null;
+    const prompt = await this.prisma.prompt.findFirst({
+      where: { title },
+    });
+
+    return prompt;
   }
 
   async searchMany(term?: string): Promise<Prompt[]> {
