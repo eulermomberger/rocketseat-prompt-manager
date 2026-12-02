@@ -21,7 +21,11 @@ describe('SearchPromptsUseCase', () => {
   ];
 
   const repository: PromptRepository = {
+    // TODO
+    create: async () => {},
     findMany: async () => input,
+    // TODO
+    findByTitle: async () => null,
     searchMany: async (term) =>
       input.filter(
         (prompt) =>
