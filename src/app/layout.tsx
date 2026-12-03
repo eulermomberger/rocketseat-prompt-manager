@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { Toaster } from 'sonner';
 import '@/styles/globals.css';
 import { Sidebar } from '@/components/sidebar';
 
@@ -26,6 +27,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             {children}
           </div>
         </main>
+
+        <Toaster position="top-right" />
       </body>
     </html>
   );
