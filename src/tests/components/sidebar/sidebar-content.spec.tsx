@@ -35,6 +35,11 @@ const makeSut = (
 describe('SidebarContent', () => {
   const user = userEvent.setup();
 
+  beforeEach(() => {
+    mockSearchParams = new URLSearchParams();
+    pushMock.mockClear();
+  });
+
   describe('Base', () => {
     it('should render a new prompt button', () => {
       makeSut({ prompts: initialPrompts });
@@ -214,6 +219,9 @@ describe('SidebarContent', () => {
     });
 
     it('deveria iniciar o campo de busca com o search param', () => {
+      const submitSpy = jest
+        .spyOn(HTMLFormElement.prototype, 'requestSubmit')
+        .mockImplementation(() => undefined);
       const text = 'inicial';
       const searchParams = new URLSearchParams(`q=${text}`);
       mockSearchParams = searchParams;
@@ -221,6 +229,7 @@ describe('SidebarContent', () => {
       const searchInput = screen.getByPlaceholderText('Buscar prompts...');
 
       expect(searchInput).toHaveValue(text);
+      submitSpy.mockRestore();
     });
   });
 });
