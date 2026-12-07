@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { Suspense } from 'react';
 import { Toaster } from 'sonner';
 import '@/styles/globals.css';
 import { Sidebar } from '@/components/sidebar';
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body
         className={`${inter.variable} antialiased bg-gray-900 text-white flex h-screen`}
       >
-        <Sidebar />
+        <Suspense>
+          <Sidebar />
+        </Suspense>
+
         <main className="relative flex-1 overflow-auto min-w-0">
           <div className="p-4 sm:p-6 md:p-8 max-w-full md:max-w-3xl mx-auto h-full">
             {children}
