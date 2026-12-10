@@ -13,7 +13,7 @@ import {
 
 import { CopyButton } from '../button-actions';
 import { Button } from '../ui/button';
-import { Form, FormField, FormItem } from '../ui/form';
+import { Form, FormField, FormItem, FormMessage } from '../ui/form';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 
@@ -71,7 +71,8 @@ export const PromptForm = () => {
                     {...field}
                   />
                 )}
-              ></Controller>
+              />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -93,6 +94,7 @@ export const PromptForm = () => {
                   />
                 )}
               />
+              <FormMessage />
             </FormItem>
           )}
         />
